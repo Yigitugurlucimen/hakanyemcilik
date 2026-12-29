@@ -53,9 +53,9 @@ const DistanceSalesPage = () => {
           <section>
             <h2 className="text-lg font-bold text-emeraldDark">3. Ürün ve Fiyat Bilgisi</h2>
             <p className="mt-2">
-              Ürünlerin temel nitelikleri, kullanım amacı ve güncel fiyat bilgileri sitede
-              yayınlanır. Kampanya veya stok durumuna göre fiyat değişikliği yapılabilir;
-              kesin tutar sipariş onayı sırasında paylaşılır.
+              Ürünlerin temel nitelikleri ve kullanım amacı sitede yayınlanır; fiyatlar sitede
+              gösterilmez. Güncel fiyat ve kesin tutar, sipariş onaylanmadan önce WhatsApp
+              veya telefon üzerinden alıcıya bildirilir.
             </p>
           </section>
 

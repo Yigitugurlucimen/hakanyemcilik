@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import { whatsappNumber } from "../data/products.js";
 import { buildCartWhatsAppMessage } from "../lib/cartWhatsApp.js";
-import { formatPrice } from "../lib/formatPrice.js";
+import { formatPrice, SHOW_PRICES } from "../lib/formatPrice.js";
 import { createStoreOrder } from "../services/orderService.js";
 
 const emptyCustomer = {
@@ -191,14 +191,16 @@ const CheckoutForm = ({ items, subtotal }) => {
       </div>
 
       <aside className="rounded-2xl border border-emeraldDark/10 bg-emeraldDark/5 p-6">
-        {subtotal != null ? (
-          <p className="text-sm text-gray-600">Ara toplam (fiyat girilmiş ürünler)</p>
+        {SHOW_PRICES && subtotal != null ? (
+          <>
+            <p className="text-sm text-gray-600">Ara toplam (fiyat girilmiş ürünler)</p>
+            <p className="mb-3 mt-1 text-2xl font-black text-emeraldDark">
+              {formatPrice(subtotal)}
+            </p>
+          </>
         ) : null}
-        <p className="mt-1 text-2xl font-black text-emeraldDark">
-          {subtotal != null ? formatPrice(subtotal) : "Fiyatlar panelden girilecek"}
-        </p>
-        <p className="mt-3 text-sm text-gray-600">
-          Ödeme ve kargo detayları WhatsApp üzerinden netleştirilir.
+        <p className="text-sm text-gray-600">
+          Fiyat, ödeme ve kargo detayları WhatsApp üzerinden netleştirilir.
         </p>
 
         <label className="mt-5 flex items-start gap-3 text-sm text-gray-700">

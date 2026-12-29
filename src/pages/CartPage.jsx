@@ -4,7 +4,7 @@ import CheckoutForm from "../components/CheckoutForm.jsx";
 import PriceTag from "../components/PriceTag.jsx";
 import Seo from "../components/Seo.jsx";
 import { useCart } from "../context/CartContext.jsx";
-import { formatPrice, hasPrice } from "../lib/formatPrice.js";
+import { formatPrice, hasPrice, SHOW_PRICES } from "../lib/formatPrice.js";
 
 const CartPage = () => {
   const { items, removeItem, updateQuantity, clearCart, subtotal, totalItems } = useCart();
@@ -80,10 +80,12 @@ const CartPage = () => {
               >
                 {item.name}
               </Link>
-              <div className="mt-1">
-                <PriceTag price={item.price} size="sm" />
-              </div>
-              {hasPrice(item.price) ? (
+              {SHOW_PRICES ? (
+                <div className="mt-1">
+                  <PriceTag price={item.price} size="sm" />
+                </div>
+              ) : null}
+              {SHOW_PRICES && hasPrice(item.price) ? (
                 <p className="mt-1 text-xs text-gray-500">
                   Satir toplami: {formatPrice(item.price * item.quantity)}
                 </p>

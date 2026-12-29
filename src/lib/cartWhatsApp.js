@@ -1,4 +1,4 @@
-import { formatPrice, hasPrice } from "./formatPrice.js";
+import { formatPrice, hasPrice, SHOW_PRICES } from "./formatPrice.js";
 
 export const buildCartWhatsAppMessage = (items, subtotal, customer = {}, orderNumber = null) => {
   const lines = ["Merhaba, Hakan Yemcilik üzerinden sipariş vermek istiyorum.", ""];
@@ -19,24 +19,26 @@ export const buildCartWhatsAppMessage = (items, subtotal, customer = {}, orderNu
   lines.push("--- Ürünler ---");
 
   items.forEach((item, index) => {
+    lines.push(`${index + 1}. ${item.name}`, `   Adet: ${item.quantity}`);
+    if (!SHOW_PRICES) {
+      lines.push("");
+      return;
+    }
+
     const linePrice = hasPrice(item.price)
       ? formatPrice(item.price * item.quantity)
       : "Fiyat sorulacak";
     lines.push(
-      `${index + 1}. ${item.name}`,
-      `   Adet: ${item.quantity}`,
       `   ${hasPrice(item.price) ? `Birim: ${formatPrice(item.price)}` : "Birim fiyat: belirtilmedi"}`,
       `   Satır: ${linePrice}`,
       ""
     );
   });
 
-  if (subtotal != null) {
-    lines.push(`Ara toplam (fiyatlı ürünler): ${formatPrice(subtotal)}`);
-  } else {
-    lines.push("Not: Bazı ürünlerde fiyat panelde henüz girilmemiş olabilir.");
+  if (SHOW_PRICES && subtotal != null) {
+    lines.push(`Ara toplam (fiyatlı ürünler): ${formatPrice(subtotal)}`, "");
   }
 
-  lines.push("", "Teslimat ve ödeme için bilgi rica ederim. Teşekkürler.");
+  lines.push("Fiyat, teslimat ve ödeme için bilgi rica ederim. Teşekkürler.");
   return lines.join("\n");
 };

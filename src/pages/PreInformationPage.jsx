@@ -37,8 +37,8 @@ const PreInformationPage = () => {
           <section>
             <h2 className="text-lg font-bold text-emeraldDark">Ürün Bilgisi</h2>
             <p className="mt-2">
-              Siparişe konu ürünlerin adı, kullanım amacı, dozaj bilgisi ve varsa fiyatı
-              sepet ve ürün detay sayfalarında gösterilir. Görseller temsilidir; ambalaj
+              Siparişe konu ürünlerin adı, kullanım amacı ve dozaj bilgisi ürün detay
+              sayfalarında gösterilir. Görseller temsilidir; ambalaj
               güncellemelerinde küçük farklılıklar olabilir.
             </p>
           </section>
@@ -46,8 +46,9 @@ const PreInformationPage = () => {
           <section>
             <h2 className="text-lg font-bold text-emeraldDark">Toplam Bedel</h2>
             <p className="mt-2">
-              Ürün bedeline kargo ücreti dahil değildir. Kargo ücreti ve varsa vergi /
-              masraflar sipariş onayı sırasında ayrıca bildirilir.
+              Ürün fiyatları sitede gösterilmez. Ürün bedeli, kargo ücreti ve varsa vergi /
+              masraflar dahil toplam tutar, sipariş onaylanmadan önce WhatsApp veya telefon
+              üzerinden bildirilir.
             </p>
           </section>
 
