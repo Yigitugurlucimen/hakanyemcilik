@@ -85,6 +85,12 @@ const AdminLoginPage = () => {
           {submitting ? "Giris yapiliyor..." : "Panele Gir"}
         </button>
 
+        <Link
+          to="/panel/sifremi-unuttum"
+          className="mt-4 block text-center text-sm text-emeraldDark underline"
+        >
+          Şifremi unuttum
+        </Link>
         <Link to="/" className="mt-4 block text-center text-sm text-emeraldDark underline">
           Ana siteye don
         </Link>

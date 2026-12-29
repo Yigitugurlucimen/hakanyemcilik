@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { isAdminUser } from "../lib/adminAuth";
+import { pathWithBasename } from "../lib/appBase.js";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
 
 const AuthContext = createContext(null);
@@ -51,6 +52,25 @@ export const AuthProvider = ({ children }) => {
     if (error) throw error;
   }, []);
 
+  const requestPasswordReset = useCallback(async (email) => {
+    if (!isSupabaseConfigured) {
+      throw new Error("Supabase yapilandirilmadi.");
+    }
+
+    const redirectTo = `${window.location.origin}${pathWithBasename("/panel/sifre-yenile")}`;
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+    if (error) throw error;
+  }, []);
+
+  const updatePassword = useCallback(async (password) => {
+    if (!isSupabaseConfigured) {
+      throw new Error("Supabase yapilandirilmadi.");
+    }
+
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw error;
+  }, []);
+
   const user = session?.user ?? null;
 
   const value = useMemo(
@@ -61,9 +81,11 @@ export const AuthProvider = ({ children }) => {
       isAuthenticated: Boolean(session),
       isAdmin: isAdminUser(user),
       signIn,
-      signOut
+      signOut,
+      requestPasswordReset,
+      updatePassword
     }),
-    [session, user, loading, signIn, signOut]
+    [session, user, loading, signIn, signOut, requestPasswordReset, updatePassword]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

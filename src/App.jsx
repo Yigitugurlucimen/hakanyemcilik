@@ -10,6 +10,7 @@ import ScrollToTop from "./components/ScrollToTop.jsx";
 import Seo from "./components/Seo";
 import { defaultSeoDescription } from "./lib/siteConfig.js";
 import AboutPage from "./pages/AboutPage";
+import AdminForgotPasswordPage from "./pages/admin/AdminForgotPasswordPage";
 import AdminLoginPage from "./pages/admin/AdminLoginPage";
 import AdminOrderDetailPage from "./pages/admin/AdminOrderDetailPage";
 import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
@@ -19,6 +20,7 @@ import AdminBlogsPage from "./pages/admin/AdminBlogsPage";
 import AdminCampaignFormPage from "./pages/admin/AdminCampaignFormPage";
 import AdminCampaignsPage from "./pages/admin/AdminCampaignsPage";
 import AdminProductsPage from "./pages/admin/AdminProductsPage";
+import AdminResetPasswordPage from "./pages/admin/AdminResetPasswordPage";
 import BlogDetailPage from "./pages/BlogDetailPage";
 import BlogListPage from "./pages/BlogListPage";
 import CampaignDetailPage from "./pages/CampaignDetailPage";
@@ -71,6 +73,8 @@ const App = () => (
     <ScrollToTop />
     <Routes>
     <Route path="/panel/login" element={<AdminLoginPage />} />
+    <Route path="/panel/sifremi-unuttum" element={<AdminForgotPasswordPage />} />
+    <Route path="/panel/sifre-yenile" element={<AdminResetPasswordPage />} />
     <Route path="/panel" element={<ProtectedAdminRoute />}>
       <Route element={<AdminLayout />}>
         <Route index element={<AdminProductsPage />} />
