@@ -1,6 +1,9 @@
 /** Canonical production URL (public/CNAME). */
 export const siteUrl = "https://hakanyemcilik.com";
 
+/** true: ziyaretciler tum sayfalarda "yakinda" kapagini gorur, /panel calisir. Siteyi acmak icin false yapin. */
+export const COMING_SOON = true;
+
 export const siteName = "Hakan Yemcilik";
 
 export const whatsappNumber = "905325506871";

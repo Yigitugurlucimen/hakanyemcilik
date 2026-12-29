@@ -8,7 +8,7 @@ import Header from "./components/Header";
 import ProductsLoadBanner from "./components/ProductsLoadBanner";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Seo from "./components/Seo";
-import { defaultSeoDescription } from "./lib/siteConfig.js";
+import { COMING_SOON, defaultSeoDescription } from "./lib/siteConfig.js";
 import AboutPage from "./pages/AboutPage";
 import AdminForgotPasswordPage from "./pages/admin/AdminForgotPasswordPage";
 import AdminLoginPage from "./pages/admin/AdminLoginPage";
@@ -26,6 +26,7 @@ import BlogListPage from "./pages/BlogListPage";
 import CampaignDetailPage from "./pages/CampaignDetailPage";
 import CampaignsPage from "./pages/CampaignsPage";
 import CartPage from "./pages/CartPage.jsx";
+import ComingSoonPage from "./pages/ComingSoonPage.jsx";
 import DistanceSalesPage from "./pages/DistanceSalesPage";
 import FaqPage from "./pages/FaqPage";
 import HomePage from "./pages/HomePage";
@@ -90,7 +91,7 @@ const App = () => (
         <Route path="siparis/:id" element={<AdminOrderDetailPage />} />
       </Route>
     </Route>
-    <Route path="/*" element={<StorefrontApp />} />
+    <Route path="/*" element={COMING_SOON ? <ComingSoonPage /> : <StorefrontApp />} />
   </Routes>
   </>
 );
